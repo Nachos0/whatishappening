@@ -314,9 +314,9 @@ function send(res, method, status, body = '', headers = {}) {
   res.end(method === 'HEAD' ? undefined : body);
 }
 
-export function createApp(getSnapshot = createNewsService(), translate = createTranslator(), { origin = process.env.SITE_ORIGIN } = {}) {
+function createRequestHandler(getSnapshot, translate, origin) {
   const configuredOrigin = publicOrigin(origin);
-  return createServer(async (req, res) => {
+  return async (req, res) => {
     const { method } = req;
     if (method !== 'GET' && method !== 'HEAD') {
       return send(res, method, 405, 'Method not allowed', { Allow: 'GET, HEAD' });
@@ -393,8 +393,16 @@ export function createApp(getSnapshot = createNewsService(), translate = createT
     if (selection.state === 'story') selection.story = await displayStory(selection.story, language, translate, true);
     const status = selection.state === 'unavailable' ? 503 : 200;
     return reply(status, headlinePage(scope, snapshot, selection, language));
-  });
+  };
 }
+
+export function createApp(getSnapshot = createNewsService(), translate = createTranslator(), { origin = process.env.SITE_ORIGIN } = {}) {
+  return createServer(createRequestHandler(getSnapshot, translate, origin));
+}
+
+const deploymentDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const deploymentOrigin = process.env.SITE_ORIGIN || (deploymentDomain ? 'https://' + deploymentDomain : undefined);
+export default createRequestHandler(createNewsService(fetch, { waitForRefresh: true }), createTranslator(), deploymentOrigin);
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.env.PORT || 3000);

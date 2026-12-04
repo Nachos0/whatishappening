@@ -22,6 +22,21 @@ The server checks the last 24 hours of publicly accessible feeds from BBC News, 
 
 Pages are server-rendered with inline CSS and zero package dependencies. A small optional script copies page links when the browser supports clipboard writing.
 
+## Deploy to Vercel
+
+Import this repository into Vercel and use the repository root as the project root. Leave build and output settings at their defaults. Vercel detects `server.mjs` as the Node server entry point and `package.json` selects Node.js 24. The project has no application dependencies or required API keys.
+
+You can also deploy from this folder with the Vercel CLI.
+
+~~~powershell
+npx vercel deploy
+npx vercel deploy --prod
+~~~
+
+The first command creates a preview. After verifying it, use the second command for production. For a custom domain, connect it in Vercel and set `SITE_ORIGIN` to its HTTPS address in the Production environment. Otherwise the app uses Vercel's production URL, with the deployment URL as a fallback. Keep Vercel system environment variables enabled when relying on automatic URL selection.
+
+Verify `/`, `/iraq`, `/ar/iraq`, `/wide`, `/robots.txt`, and `/sitemap.xml` on the deployed site. The feed and translation caches are stored in each running instance. A new instance may need to fetch live headlines on its first news request.
+
 ## Search setup for a public launch
 
 Set SITE_ORIGIN to the site’s public HTTPS origin, such as https://whatishappening.net, when configuring the public host. The application uses that address for canonical links, language alternates, and /sitemap.xml. /robots.txt points crawlers to the sitemap. The sitemap lists localized pages with current coverage and the Browse and About pages. Short URLs remain available as entry links.

@@ -1,0 +1,12 @@
+{
+  "name": "what-is-happening",
+  "private": true,
+  "type": "module",
+  "main": "server.mjs",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

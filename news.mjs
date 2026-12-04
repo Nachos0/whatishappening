@@ -299,7 +299,7 @@ export function selectWide(snapshot, now = Date.now()) {
   return { state: 'unavailable', reason: 'coverage', stories: [] };
 }
 
-export function createNewsService(fetchFeed = fetch) {
+export function createNewsService(fetchFeed = fetch, { waitForRefresh = false } = {}) {
   let latest;
   let refresh;
   let nextCheck = 0;
@@ -326,6 +326,7 @@ export function createNewsService(fetchFeed = fetch) {
       }).finally(() => { refresh = undefined; });
     }
 
+    if (waitForRefresh && refresh) return refresh;
     return latest && Date.now() - latest.checked <= MAX_SNAPSHOT_AGE ? latest : refresh ?? latest;
   };
 }
