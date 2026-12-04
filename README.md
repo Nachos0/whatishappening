@@ -24,7 +24,7 @@ Pages are server-rendered with inline CSS and zero package dependencies. A small
 
 ## Deploy to Vercel
 
-Import this repository into Vercel and use the repository root as the project root. Leave build and output settings at their defaults. Vercel detects `server.mjs` as the Node server entry point and `package.json` selects Node.js 24. The project has no application dependencies or required API keys.
+Import this repository into Vercel and use the repository root as the project root. `vercel.json` selects the Node framework and the default build and output settings. Vercel builds `server.mjs` as the server entry point, and `package.json` selects Node.js 24. The project has no application dependencies or required API keys.
 
 You can also deploy from this folder with the Vercel CLI.
 
@@ -36,6 +36,8 @@ npx vercel deploy --prod
 The first command creates a preview. After verifying it, use the second command for production. For a custom domain, connect it in Vercel and set `SITE_ORIGIN` to its HTTPS address in the Production environment. Otherwise the app uses Vercel's production URL, with the deployment URL as a fallback. Keep Vercel system environment variables enabled when relying on automatic URL selection.
 
 Verify `/`, `/iraq`, `/ar/iraq`, `/wide`, `/robots.txt`, and `/sitemap.xml` on the deployed site. The feed and translation caches are stored in each running instance. A new instance may need to fetch live headlines on its first news request.
+
+If the deployed address shows Vercel’s `NOT_FOUND`, check that the production deployment uses the commit containing `vercel.json` and that the project's Root Directory points to the folder containing that file and `server.mjs`. Test the deployment's direct URL before checking a custom domain.
 
 ## Search setup for a public launch
 
